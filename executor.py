@@ -92,21 +92,37 @@ class InstructionExecutor:
         
         if op in ("addi", "andi"):
             a = rf.read_register(instruction.rs1) # type: ignore
-            value = a + instruction.imm if op == "addi" else a & instruction.imm # type: ignore
+
+            if op == "addi":
+                value = a + instruction.imm # type: ignore
+            else:
+                value = a & instruction.imm # type: ignore
+
             self._write(instruction.rd, value)
             pc.increment()
             return False
         
         if op in ("add", "sub", "and"):
             a, b = rf.read_register(instruction.rs1), rf.read_register(instruction.rs2) # type: ignore
-            value = a + b if op == "add" else a - b if op == "sub" else a & b
+
+            if op == "add":
+                value = a + b
+            elif op == "sub":
+                value = a - b
+            else:
+                value = a & b
+
             self._write(instruction.rd, value)
             pc.increment()
             return False
         
         if op in ("slli", "sll", "srli", "srl", "srai", "sra"):
             a = rf.read_register(instruction.rs1) # type: ignore
-            sh = instruction.imm & 0x1F if op.endswith("i") else rf.read_register(instruction.rs2) & 0x1F # type: ignore
+
+            if op.endswith("i"):
+                sh = instruction.imm & 0x1F # type: ignore
+            else:
+                sh = rf.read_register(instruction.rs2) & 0x1F # type: ignore
             
             if op in ("slli", "sll"):
                 value = a << sh
@@ -141,7 +157,11 @@ class InstructionExecutor:
             cond = {"beq": a == b, "bne": a != b, "blt": a < b, "bge": a >= b,
                     "bltu": a < b, "bgeu": a >= b}[op]
             
-            pc.set(pc.get() + instruction.imm if cond else pc.get() + 4) # type: ignore
+            if cond:
+                pc.set(pc.get() + instruction.imm)
+            else:
+                pc.set(pc.get() + 4)
+
             return False
         
         raise Exception(f"Unknown operation: {op}")

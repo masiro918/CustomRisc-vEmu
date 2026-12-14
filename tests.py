@@ -11,7 +11,7 @@ def read_output():
 
 def test_case1():
     os.system("riscv64-raw-as test_programs/hello_world_loop.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     assert """hello world
 hello world
@@ -27,7 +27,7 @@ hello world
 
 def test_case2():
     os.system("riscv64-raw-as test_programs/hello_world_input.s")
-    os.system("echo 'moi' | python3 emulator.py > output.dat")
+    os.system("echo 'moi' | python3 emulator.py --kernel=a.out > output.dat")
 
     assert """Anna syote: 
 moi
@@ -36,7 +36,7 @@ moi
 
 def test_case3():
     os.system("riscv64-raw-as test_programs/load_program.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     assert """hello world from parent
 hello world from child
@@ -44,14 +44,14 @@ hello world from child
 
 def test_case4():
     os.system("riscv32-raw-as test_programs/mmu_test.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     assert """Memory access violation
 """ in read_output()
 
 def test_case5():
     os.system("riscv32-raw-as test_programs/syscall_trap.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     assert """hello world from s-mode
 hello world from u-mode
@@ -60,7 +60,7 @@ hello world from u-mode
 
 def test_case6():
     os.system("riscv64-raw-as test_programs/ecall_22_test.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     assert """ecall_22 toimii
 """ in read_output()
@@ -68,7 +68,7 @@ def test_case6():
 
 def test_case7():
     os.system("riscv32-raw-as test_programs/full_feature_test.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     output = read_output()
 
@@ -83,7 +83,7 @@ def test_case7():
 
 def test_case8():
     os.system("riscv32-raw-as test_programs/file_ops_test.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     output = read_output()
 
@@ -92,7 +92,7 @@ def test_case8():
 
 def test_case9():
     os.system("riscv32-raw-as test_programs/http_get.s")
-    os.system("python3 emulator.py > output.dat")
+    os.system("python3 emulator.py --kernel=a.out > output.dat")
 
     output = read_output()
 

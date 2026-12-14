@@ -1,3 +1,5 @@
+import argparse
+
 from decoder import InstructionDecoder
 from executor import InstructionExecutor
 from mmu import MMU
@@ -56,6 +58,9 @@ class Emulator:
         return self.register_file
 
 if __name__ == "__main__":
-    emu=Emulator()
-    emu.load_program("a.out")
+    emu = Emulator()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kernel", required=True, help="Path to kernel file")
+    args = parser.parse_args()
+    emu.load_program(args.kernel)
     emu.run()
